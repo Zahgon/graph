@@ -17,47 +17,21 @@ type Traits struct {
 
 // Directed creates a directed graph. This has implications on graph traversal and the order of
 // arguments of the Edge and AddEdge functions.
-func Directed() func(*Traits) {
-	return func(t *Traits) {
-		t.IsDirected = true
-	}
-}
+func Directed() func(*Traits) { _ = "STUB: not implemented"; return nil }
 
 // Acyclic creates an acyclic graph. Note that creating edges that form a cycle will still be
 // possible. To prevent this explicitly, use PreventCycles.
-func Acyclic() func(*Traits) {
-	return func(t *Traits) {
-		t.IsAcyclic = true
-	}
-}
+func Acyclic() func(*Traits) { _ = "STUB: not implemented"; return nil }
 
 // Weighted creates a weighted graph. To set weights, use the Edge and AddEdge functions.
-func Weighted() func(*Traits) {
-	return func(t *Traits) {
-		t.IsWeighted = true
-	}
-}
+func Weighted() func(*Traits) { _ = "STUB: not implemented"; return nil }
 
 // Rooted creates a rooted graph. This is particularly common for building tree data structures.
-func Rooted() func(*Traits) {
-	return func(t *Traits) {
-		t.IsRooted = true
-	}
-}
+func Rooted() func(*Traits) { _ = "STUB: not implemented"; return nil }
 
 // Tree is an alias for Acyclic and Rooted, since most trees in Computer Science are rooted trees.
-func Tree() func(*Traits) {
-	return func(t *Traits) {
-		Acyclic()(t)
-		Rooted()(t)
-	}
-}
+func Tree() func(*Traits) { _ = "STUB: not implemented"; return nil }
 
 // PreventCycles creates an acyclic graph that prevents and proactively prevents the creation of
 // cycles. These cycle checks affect the performance and complexity of operations such as AddEdge.
-func PreventCycles() func(*Traits) {
-	return func(t *Traits) {
-		Acyclic()(t)
-		t.PreventCycles = true
-	}
-}
+func PreventCycles() func(*Traits) { _ = "STUB: not implemented"; return nil }

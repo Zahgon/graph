@@ -253,23 +253,15 @@ type Hash[K comparable, T any] func(T) K
 // The graph will use the default in-memory store for persisting vertices and
 // edges. To use a different [Store], use [NewWithStore].
 func New[K comparable, T any](hash Hash[K, T], options ...func(*Traits)) Graph[K, T] {
-	return NewWithStore(hash, newMemoryStore[K, T](), options...)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // NewWithStore creates a new graph same as [New] but uses the provided store
 // instead of the default memory store.
 func NewWithStore[K comparable, T any](hash Hash[K, T], store Store[K, T], options ...func(*Traits)) Graph[K, T] {
-	var p Traits
-
-	for _, option := range options {
-		option(&p)
-	}
-
-	if p.IsDirected {
-		return newDirected(hash, &p, store)
-	}
-
-	return newUndirected(hash, &p, store)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // NewLike creates a graph that is "like" the given graph: It has the same type,
@@ -280,75 +272,46 @@ func NewWithStore[K comparable, T any](hash Hash[K, T], store Store[K, T], optio
 //	h := graph.NewLike(g)
 //
 // In the example above, h is a new directed graph of integers derived from g.
-func NewLike[K comparable, T any](g Graph[K, T]) Graph[K, T] {
-	copyTraits := func(t *Traits) {
-		t.IsDirected = g.Traits().IsDirected
-		t.IsAcyclic = g.Traits().IsAcyclic
-		t.IsWeighted = g.Traits().IsWeighted
-		t.IsRooted = g.Traits().IsRooted
-		t.PreventCycles = g.Traits().PreventCycles
-	}
-
-	var hash Hash[K, T]
-
-	if g.Traits().IsDirected {
-		hash = g.(*directed[K, T]).hash
-	} else {
-		hash = g.(*undirected[K, T]).hash
-	}
-
-	return New(hash, copyTraits)
-}
+func NewLike[K comparable, T any](g Graph[K, T]) Graph[K, T] { _ = "STUB: not implemented"; return nil }
 
 // StringHash is a hashing function that accepts a string and uses that exact
 // string as a hash value. Using it as Hash will yield a Graph[string, string].
 func StringHash(v string) string {
-	return v
+	_ = "STUB: not implemented"
+
+	// IntHash is a hashing function that accepts an integer and uses that exact
+	// integer as a hash value. Using it as Hash will yield a Graph[int, int].
+	return ""
 }
 
-// IntHash is a hashing function that accepts an integer and uses that exact
-// integer as a hash value. Using it as Hash will yield a Graph[int, int].
 func IntHash(v int) int {
-	return v
+	_ = "STUB: not implemented"
+
+	// EdgeWeight returns a function that sets the weight of an edge to the given
+	// weight. This is a functional option for the [graph.Graph.Edge] and
+	// [graph.Graph.AddEdge] methods.
+	return 0
 }
 
-// EdgeWeight returns a function that sets the weight of an edge to the given
-// weight. This is a functional option for the [graph.Graph.Edge] and
-// [graph.Graph.AddEdge] methods.
-func EdgeWeight(weight int) func(*EdgeProperties) {
-	return func(e *EdgeProperties) {
-		e.Weight = weight
-	}
-}
+func EdgeWeight(weight int) func(*EdgeProperties) { _ = "STUB: not implemented"; return nil }
 
 // EdgeAttribute returns a function that adds the given key-value pair to the
 // attributes of an edge. This is a functional option for the [graph.Graph.Edge]
 // and [graph.Graph.AddEdge] methods.
-func EdgeAttribute(key, value string) func(*EdgeProperties) {
-	return func(e *EdgeProperties) {
-		e.Attributes[key] = value
-	}
-}
+func EdgeAttribute(key, value string) func(*EdgeProperties) { _ = "STUB: not implemented"; return nil }
 
 // EdgeAttributes returns a function that sets the given map as the attributes
 // of an edge. This is a functional option for the [graph.Graph.AddEdge] and
 // [graph.Graph.UpdateEdge] methods.
 func EdgeAttributes(attributes map[string]string) func(*EdgeProperties) {
-	return func(e *EdgeProperties) {
-		for k, v := range attributes {
-			e.Attributes[k] = v
-		}
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EdgeData returns a function that sets the data of an edge to the given value.
 // This is a functional option for the [graph.Graph.Edge] and
 // [graph.Graph.AddEdge] methods.
-func EdgeData(data any) func(*EdgeProperties) {
-	return func(e *EdgeProperties) {
-		e.Data = data
-	}
-}
+func EdgeData(data any) func(*EdgeProperties) { _ = "STUB: not implemented"; return nil }
 
 // VertexProperties represents a set of properties that each vertex has. They
 // can be set when adding a vertex using the corresponding functional options:
@@ -365,27 +328,19 @@ type VertexProperties struct {
 // VertexWeight returns a function that sets the weight of a vertex to the given
 // weight. This is a functional option for the [graph.Graph.Vertex] and
 // [graph.Graph.AddVertex] methods.
-func VertexWeight(weight int) func(*VertexProperties) {
-	return func(e *VertexProperties) {
-		e.Weight = weight
-	}
-}
+func VertexWeight(weight int) func(*VertexProperties) { _ = "STUB: not implemented"; return nil }
 
 // VertexAttribute returns a function that adds the given key-value pair to the
 // vertex attributes. This is a functional option for the [graph.Graph.Vertex]
 // and [graph.Graph.AddVertex] methods.
 func VertexAttribute(key, value string) func(*VertexProperties) {
-	return func(e *VertexProperties) {
-		e.Attributes[key] = value
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // VertexAttributes returns a function that sets the given map as the attributes
 // of a vertex. This is a functional option for the [graph.Graph.AddVertex] methods.
 func VertexAttributes(attributes map[string]string) func(*VertexProperties) {
-	return func(e *VertexProperties) {
-		for k, v := range attributes {
-			e.Attributes[k] = v
-		}
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

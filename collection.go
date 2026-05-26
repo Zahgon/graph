@@ -1,10 +1,5 @@
 package graph
 
-import (
-	"container/heap"
-	"errors"
-)
-
 // priorityQueue implements a minimum priority queue using a minimum binary heap
 // that prioritizes smaller values over larger values.
 type priorityQueue[T comparable] struct {
@@ -20,178 +15,69 @@ type priorityItem[T comparable] struct {
 	index    int
 }
 
-func newPriorityQueue[T comparable]() *priorityQueue[T] {
-	return &priorityQueue[T]{
-		items: &minHeap[T]{},
-		cache: map[T]*priorityItem[T]{},
-	}
-}
+func newPriorityQueue[T comparable]() *priorityQueue[T] { _ = "STUB: not implemented"; return nil }
 
 // Len returns the total number of items in the priority queue.
-func (p *priorityQueue[T]) Len() int {
-	return p.items.Len()
-}
+func (p *priorityQueue[T]) Len() int { _ = "STUB: not implemented"; return 0 }
 
 // Push pushes a new item with the given priority into the queue. This operation
 // may cause a re-balance of the heap and thus scales with O(log n).
-func (p *priorityQueue[T]) Push(item T, priority float64) {
-	if _, ok := p.cache[item]; ok {
-		return
-	}
-
-	newItem := &priorityItem[T]{
-		value:    item,
-		priority: priority,
-		index:    0,
-	}
-
-	heap.Push(p.items, newItem)
-	p.cache[item] = newItem
-}
+func (p *priorityQueue[T]) Push(item T, priority float64) { _ = "STUB: not implemented"; return }
 
 // Pop returns and removes the item with the lowest priority. This operation may
 // cause a re-balance of the heap and thus scales with O(log n).
-func (p *priorityQueue[T]) Pop() (T, error) {
-	if len(*p.items) == 0 {
-		var empty T
-		return empty, errors.New("priority queue is empty")
-	}
-
-	item := heap.Pop(p.items).(*priorityItem[T])
-	delete(p.cache, item.value)
-
-	return item.value, nil
-}
+func (p *priorityQueue[T]) Pop() (T, error) { _ = "STUB: not implemented"; return *new(T), nil }
 
 // UpdatePriority updates the priority of a given item and sets it to the given
 // priority. If the item doesn't exist, nothing happens. This operation may
 // cause a re-balance of the heap and this scales with O(log n).
 func (p *priorityQueue[T]) UpdatePriority(item T, priority float64) {
-	targetItem, ok := p.cache[item]
-	if !ok {
-		return
-	}
-
-	targetItem.priority = priority
-	heap.Fix(p.items, targetItem.index)
+	_ = "STUB: not implemented"
+	return
 }
 
 // minHeap is a minimum binary heap that implements heap.Interface.
 type minHeap[T comparable] []*priorityItem[T]
 
-func (m *minHeap[T]) Len() int {
-	return len(*m)
-}
+func (m *minHeap[T]) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (m *minHeap[T]) Less(i, j int) bool {
-	return (*m)[i].priority < (*m)[j].priority
-}
+func (m *minHeap[T]) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (m *minHeap[T]) Swap(i, j int) {
-	(*m)[i], (*m)[j] = (*m)[j], (*m)[i]
-	(*m)[i].index = i
-	(*m)[j].index = j
-}
+func (m *minHeap[T]) Swap(i, j int) { _ = "STUB: not implemented"; return }
 
-func (m *minHeap[T]) Push(item interface{}) {
-	i := item.(*priorityItem[T])
-	i.index = len(*m)
-	*m = append(*m, i)
-}
+func (m *minHeap[T]) Push(item interface{}) { _ = "STUB: not implemented"; return }
 
-func (m *minHeap[T]) Pop() interface{} {
-	old := *m
-	item := old[len(old)-1]
-	*m = old[:len(old)-1]
-
-	return item
-}
+func (m *minHeap[T]) Pop() interface{} { _ = "STUB: not implemented"; return nil }
 
 type stack[T comparable] struct {
 	elements []T
 	registry map[T]struct{}
 }
 
-func newStack[T comparable]() *stack[T] {
-	return &stack[T]{
-		elements: make([]T, 0),
-		registry: make(map[T]struct{}),
-	}
-}
+func newStack[T comparable]() *stack[T] { _ = "STUB: not implemented"; return nil }
 
-func (s *stack[T]) push(t T) {
-	s.elements = append(s.elements, t)
-	s.registry[t] = struct{}{}
-}
+func (s *stack[T]) push(t T) { _ = "STUB: not implemented"; return }
 
-func (s *stack[T]) pop() (T, bool) {
-	element, ok := s.top()
-	if !ok {
-		return element, false
-	}
+func (s *stack[T]) pop() (T, bool) { _ = "STUB: not implemented"; return *new(T), false }
 
-	s.elements = s.elements[:len(s.elements)-1]
-	delete(s.registry, element)
+func (s *stack[T]) top() (T, bool) { _ = "STUB: not implemented"; return *new(T), false }
 
-	return element, true
-}
+func (s *stack[T]) isEmpty() bool { _ = "STUB: not implemented"; return false }
 
-func (s *stack[T]) top() (T, bool) {
-	if s.isEmpty() {
-		var defaultValue T
-		return defaultValue, false
-	}
+func (s *stack[T]) forEach(f func(T)) { _ = "STUB: not implemented"; return }
 
-	return s.elements[len(s.elements)-1], true
-}
-
-func (s *stack[T]) isEmpty() bool {
-	return len(s.elements) == 0
-}
-
-func (s *stack[T]) forEach(f func(T)) {
-	for _, e := range s.elements {
-		f(e)
-	}
-}
-
-func (s *stack[T]) contains(element T) bool {
-	_, ok := s.registry[element]
-	return ok
-}
+func (s *stack[T]) contains(element T) bool { _ = "STUB: not implemented"; return false }
 
 type stackOfStacks[T comparable] struct {
 	stacks []*stack[T]
 }
 
-func newStackOfStacks[T comparable]() *stackOfStacks[T] {
-	return &stackOfStacks[T]{
-		stacks: make([]*stack[T], 0),
-	}
-}
+func newStackOfStacks[T comparable]() *stackOfStacks[T] { _ = "STUB: not implemented"; return nil }
 
-func (s *stackOfStacks[T]) push(stack *stack[T]) {
-	s.stacks = append(s.stacks, stack)
-}
+func (s *stackOfStacks[T]) push(stack *stack[T]) { _ = "STUB: not implemented"; return }
 
-func (s *stackOfStacks[T]) pop() (*stack[T], error) {
-	e, err := s.top()
-	if err != nil {
-		return &stack[T]{}, err
-	}
+func (s *stackOfStacks[T]) pop() (*stack[T], error) { _ = "STUB: not implemented"; return nil, nil }
 
-	s.stacks = s.stacks[:len(s.stacks)-1]
-	return e, nil
-}
+func (s *stackOfStacks[T]) top() (*stack[T], error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (s *stackOfStacks[T]) top() (*stack[T], error) {
-	if s.isEmpty() {
-		return &stack[T]{}, errors.New("no element in stack")
-	}
-
-	return s.stacks[len(s.stacks)-1], nil
-}
-
-func (s *stackOfStacks[T]) isEmpty() bool {
-	return len(s.stacks) == 0
-}
+func (s *stackOfStacks[T]) isEmpty() bool { _ = "STUB: not implemented"; return false }

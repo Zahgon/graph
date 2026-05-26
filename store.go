@@ -1,7 +1,6 @@
 package graph
 
 import (
-	"fmt"
 	"sync"
 )
 
@@ -75,183 +74,54 @@ type memoryStore[K comparable, T any] struct {
 
 	// outEdges and inEdges store all outgoing and ingoing edges for all vertices. For O(1) access,
 	// these edges themselves are stored in maps whose keys are the hashes of the target vertices.
-	outEdges map[K]map[K]Edge[K] // source -> target
-	inEdges  map[K]map[K]Edge[K] // target -> source
+	outEdges  map[K]map[K]Edge[K] // source -> target
+	inEdges   map[K]map[K]Edge[K] // target -> source
 	edgeCount int
 }
 
-func newMemoryStore[K comparable, T any]() Store[K, T] {
-	return &memoryStore[K, T]{
-		vertices:         make(map[K]T),
-		vertexProperties: make(map[K]VertexProperties),
-		outEdges:         make(map[K]map[K]Edge[K]),
-		inEdges:          make(map[K]map[K]Edge[K]),
-	}
-}
+func newMemoryStore[K comparable, T any]() Store[K, T] { _ = "STUB: not implemented"; return nil }
 
 func (s *memoryStore[K, T]) AddVertex(k K, t T, p VertexProperties) error {
-	s.lock.Lock()
-	defer s.lock.Unlock()
-
-	if _, ok := s.vertices[k]; ok {
-		return ErrVertexAlreadyExists
-	}
-
-	s.vertices[k] = t
-	s.vertexProperties[k] = p
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (s *memoryStore[K, T]) ListVertices() ([]K, error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
+func (s *memoryStore[K, T]) ListVertices() ([]K, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	hashes := make([]K, 0, len(s.vertices))
-	for k := range s.vertices {
-		hashes = append(hashes, k)
-	}
-
-	return hashes, nil
-}
-
-func (s *memoryStore[K, T]) VertexCount() (int, error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	return len(s.vertices), nil
-}
+func (s *memoryStore[K, T]) VertexCount() (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 func (s *memoryStore[K, T]) Vertex(k K) (T, VertexProperties, error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	v, ok := s.vertices[k]
-	if !ok {
-		return v, VertexProperties{}, ErrVertexNotFound
-	}
-
-	p := s.vertexProperties[k]
-
-	return v, p, nil
+	_ = "STUB: not implemented"
+	return *new(T), *new(VertexProperties), nil
 }
 
-func (s *memoryStore[K, T]) RemoveVertex(k K) error {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	if _, ok := s.vertices[k]; !ok {
-		return ErrVertexNotFound
-	}
-
-	if edges, ok := s.inEdges[k]; ok {
-		if len(edges) > 0 {
-			return ErrVertexHasEdges
-		}
-		delete(s.inEdges, k)
-	}
-
-	if edges, ok := s.outEdges[k]; ok {
-		if len(edges) > 0 {
-			return ErrVertexHasEdges
-		}
-		delete(s.outEdges, k)
-	}
-
-	delete(s.vertices, k)
-	delete(s.vertexProperties, k)
-
-	return nil
-}
+func (s *memoryStore[K, T]) RemoveVertex(k K) error { _ = "STUB: not implemented"; return nil }
 
 func (s *memoryStore[K, T]) AddEdge(sourceHash, targetHash K, edge Edge[K]) error {
-	s.lock.Lock()
-	defer s.lock.Unlock()
-
-	if _, ok := s.outEdges[sourceHash]; !ok {
-		s.outEdges[sourceHash] = make(map[K]Edge[K])
-	}
-
-	s.outEdges[sourceHash][targetHash] = edge
-
-	if _, ok := s.inEdges[targetHash]; !ok {
-		s.inEdges[targetHash] = make(map[K]Edge[K])
-	}
-
-	s.inEdges[targetHash][sourceHash] = edge
-
-	s.edgeCount++
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (s *memoryStore[K, T]) UpdateEdge(sourceHash, targetHash K, edge Edge[K]) error {
-	s.lock.Lock()
-	defer s.lock.Unlock()
-
-	targetEdges, ok := s.outEdges[sourceHash]
-	if !ok {
-		return ErrEdgeNotFound
-	}
-
-	_, ok = targetEdges[targetHash]
-	if !ok {
-		return ErrEdgeNotFound
-	}
-
-	s.outEdges[sourceHash][targetHash] = edge
-	s.inEdges[targetHash][sourceHash] = edge
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (s *memoryStore[K, T]) RemoveEdge(sourceHash, targetHash K) error {
-	s.lock.Lock()
-	defer s.lock.Unlock()
-
-	delete(s.inEdges[targetHash], sourceHash)
-	delete(s.outEdges[sourceHash], targetHash)
-
-	s.edgeCount--
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (s *memoryStore[K, T]) Edge(sourceHash, targetHash K) (Edge[K], error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	sourceEdges, ok := s.outEdges[sourceHash]
-	if !ok {
-		return Edge[K]{}, ErrEdgeNotFound
-	}
-
-	edge, ok := sourceEdges[targetHash]
-	if !ok {
-		return Edge[K]{}, ErrEdgeNotFound
-	}
-
-	return edge, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (s *memoryStore[K, T]) EdgeCount() (int, error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	return s.edgeCount, nil
-}
+func (s *memoryStore[K, T]) EdgeCount() (int, error) { _ = "STUB: not implemented"; return 0, nil }
 
 func (s *memoryStore[K, T]) ListEdges() ([]Edge[K], error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	res := make([]Edge[K], 0, s.edgeCount)
-	for _, edges := range s.outEdges {
-		for _, edge := range edges {
-			res = append(res, edge)
-		}
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // CreatesCycle is a fastpath version of [CreatesCycle] that avoids calling
@@ -260,43 +130,9 @@ func (s *memoryStore[K, T]) ListEdges() ([]Edge[K], error) {
 // Because CreatesCycle doesn't need to modify the PredecessorMap, we can use
 // inEdges instead to compute the same thing without creating any copies.
 func (s *memoryStore[K, T]) CreatesCycle(source, target K) (bool, error) {
-	s.lock.RLock()
-	defer s.lock.RUnlock()
-
-	if _, ok := s.vertices[source]; !ok {
-		return false, fmt.Errorf("could not get vertex with hash %v", source)
-	}
-
-	if _, ok := s.vertices[target]; !ok {
-		return false, fmt.Errorf("could not get vertex with hash %v", target)
-	}
-
-	if source == target {
-		return true, nil
-	}
-
-	stack := newStack[K]()
-	visited := make(map[K]struct{})
-
-	stack.push(source)
-
-	for !stack.isEmpty() {
-		currentHash, _ := stack.pop()
-
-		if _, ok := visited[currentHash]; !ok {
-			// If the adjacent vertex also is the target vertex, the target is a
-			// parent of the source vertex. An edge would introduce a cycle.
-			if currentHash == target {
-				return true, nil
-			}
-
-			visited[currentHash] = struct{}{}
-
-			for adjacency := range s.inEdges[currentHash] {
-				stack.push(adjacency)
-			}
-		}
-	}
-
+	_ = "STUB: not implemented"
 	return false, nil
 }
+
+// If the adjacent vertex also is the target vertex, the target is a
+// parent of the source vertex. An edge would introduce a cycle.
